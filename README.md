@@ -1,25 +1,20 @@
-# WanStartEndFramesNative
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Wan Start End Frames Native · 为原生图生视频流程指定首尾画面"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/111-frame-slice.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 为原生 Wan 图生视频流程提供起始帧与结束帧约束。可从图像批次截取指定范围，并在拼接片段时跳过重复的结尾帧。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/111-frame-slice.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["选取起始和结束画面"] --> B["设置过渡帧数"] --> C["编码首尾帧条件"] --> D["采样解码查看过渡"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![选取起始和结束画面 → 设置过渡帧数 → 编码首尾帧条件 → 采样解码查看过渡](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.9**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-wanstartendframesnative-offline@1.0.9 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-wanstartendframesnative-offline@1.0.9 --mode local --
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -45,15 +40,7 @@ comfy node install comfyui-wanstartendframesnative-offline@1.0.9 --mode local --
 
 工作流标识 `GetImagesFromBatchRanged_F2`　·　菜单 `Flow2/Wan 2.1`
 
-```mermaid
-flowchart LR
-    N["Get Images From Batch Ranged"]
-    A["images · IMAGE<br/>start_percent · FLOAT<br/>end_percent · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Images From Batch Ranged · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +55,7 @@ flowchart LR
 
 工作流标识 `WanSkipEndFrameImages_F2`　·　菜单 `Flow2/Wan 2.1`
 
-```mermaid
-flowchart LR
-    N["Wan Skip End Frame Images"]
-    A["images · IMAGE<br/>skip_end_frames · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Skip End Frame Images · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,17 +69,7 @@ flowchart LR
 
 工作流标识 `WanImageToVideo_F2`　·　菜单 `Flow2/Wan 2.1`
 
-```mermaid
-flowchart LR
-    N["WanImageToVideo (Flow2)"]
-    A["positive · CONDITIONING<br/>negative · CONDITIONING<br/>vae · VAE<br/>width · INT<br/>另有 3 项"] -->|必填| N
-    B["end_image · IMAGE<br/>clip_vision_output · CLIP_VISION_OUTPUT"] -->|可选| N
-    N -->|输出| Z["positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanImageToVideo (Flow2) · 接线图](docs-cn/art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,6 +85,10 @@ flowchart LR
 | 输出 1 | `positive` | `CONDITIONING` | 条件数据 |
 | 输出 2 | `negative` | `CONDITIONING` | 条件数据 |
 | 输出 3 | `latent` | `LATENT` | 潜空间样本 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
